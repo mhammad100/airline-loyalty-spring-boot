@@ -1,0 +1,17 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: airline-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: airline_loyalty
+      POSTGRES_USER: airline_user
+      POSTGRES_PASSWORD: airline_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
